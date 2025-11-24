@@ -1,0 +1,20 @@
+<div class="card message-user">
+  <div class="message-header message-header-user">You</div>
+  <div>{{ user_message.content }}</div>
+</div>
+
+<div class="card message-assistant">
+  <div class="message-header message-header-assistant">Assistant</div>
+  <div style="white-space:pre-wrap;">{{ assistant_message.content }}</div>
+
+  {% match assistant_message.sources %}
+  {% when Some with (sources) %}
+  <div class="message-sources">
+    <div class="small muted" style="margin-bottom:4px;">Sources:</div>
+    {% for source in sources %}
+    <div class="small message-source-item">{{ source }}</div>
+    {% endfor %}
+  </div>
+  {% when None %}
+  {% endmatch %}
+</div>

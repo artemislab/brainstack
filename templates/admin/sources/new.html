@@ -1,0 +1,36 @@
+<div class="card">
+  <h4>Nouvelle source</h4>
+  <form hx-post="/admin/sources/create" hx-target="#sources-list" hx-swap="innerHTML">
+    <label>Label</label>
+    <input name="label" required />
+
+    <label>Type</label>
+    <select name="type" hx-trigger="change" hx-get="/admin/sources/form" hx-include="this" hx-target="#type-config" hx-swap="innerHTML">
+      <option value="local_path">Local path</option>
+      <option value="postgres">PostgreSQL</option>
+      <option value="s3">S3 / Minio</option>
+      <option value="api">API</option>
+    </select>
+
+    <div id="type-config" class="small muted" style="margin-top:8px">
+      <!-- Type-specific fields will load here -->
+      <label>Path</label>
+      <input name="path" placeholder="/path/to/documents" />
+
+      <label>File types (comma separated)</label>
+      <input name="file_types" placeholder="pdf,txt,md" />
+
+      <label style="display:flex; align-items:center; gap:8px; margin-top:12px;">
+        <input type="checkbox" name="recursive" style="width:auto;" checked />
+        Recursive
+      </label>
+    </div>
+
+    <label>Icon (url)</label>
+    <input name="icon" placeholder="https://..." />
+
+    <div style="margin-top:12px;">
+      <button class="btn" type="submit">Créer</button>
+    </div>
+  </form>
+</div>

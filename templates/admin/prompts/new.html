@@ -1,0 +1,20 @@
+<div class="card">
+  <h4>Nouveau prompt</h4>
+  <form hx-post="/admin/prompts/create" hx-target="#prompts-list" hx-swap="innerHTML">
+    <label>Nom</label>
+    <input name="name" required />
+
+    <label>Prompt système</label>
+    <textarea name="content" rows="6" required></textarea>
+
+    <label>Visible pour</label>
+    <select name="scope">
+      <option value="global">Global</option>
+      <option value="chat">Chat</option>
+    </select>
+
+    <div style="margin-top:12px">
+      <button class="btn" type="submit">Sauver</button>
+    </div>
+  </form>
+</div>

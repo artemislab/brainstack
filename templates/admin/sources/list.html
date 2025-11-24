@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Sources{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h3>Sources</h3>
+    <button class="btn" hx-get="/admin/sources/new" hx-target="#modal" hx-swap="innerHTML">Ajouter une source</button>
+  </div>
+
+  <div id="sources-list" style="margin-top:12px;">
+    {% if sources.is_empty() %}
+    <p class="muted">No sources configured yet. Click "Ajouter une source" to get started.</p>
+    {% else %}
+    {% for source in sources %}
+    <div class="card list-item" style="margin-bottom:8px;">
+      <div class="icon">
+        {% match source.icon %}
+        {% when Some with (icon_url) %}
+        <img src="{{ icon_url }}" alt="icon" />
+        {% when None %}
+        📁
+        {% endmatch %}
+      </div>
+      <div style="flex:1;">
+        <div style="font-weight:600">{{ source.label }}</div>
+        <div class="muted">type: {{ source.source_type }} —
+          {% match source.config %}
+            {% when SourceConfig::LocalPath with { path, indexing } %}
+              {{ path }}
+            {% when SourceConfig::Postgres with { connection } %}
+              {{ connection }}
+            {% when SourceConfig::S3 with { bucket, endpoint, access_key, secret_key } %}
+              {{ bucket }}
+            {% when SourceConfig::Api with { endpoint, headers } %}
+              {{ endpoint }}
+          {% endmatch %}
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn" hx-get="/admin/sources/edit/{{ source.id }}" hx-target="#modal" hx-swap="innerHTML">Edit</button>
+        <button class="btn btn-danger" hx-post="/admin/sources/delete" hx-vals='{"id":"{{ source.id }}"}' hx-confirm="Are you sure?" hx-target="closest .card" hx-swap="outerHTML">Suppr</button>
+      </div>
+    </div>
+    {% endfor %}
+    {% endif %}
+  </div>
+</div>
+
+<div id="modal"></div>
+{% endblock %}

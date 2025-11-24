@@ -1,0 +1,9 @@
+target/
+data/
+config/*.json
+.git/
+.gitignore
+README.md
+docker-compose.yml
+.env
+*.log

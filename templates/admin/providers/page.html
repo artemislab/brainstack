@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}LLM Providers{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h3>LLM Providers</h3>
+
+  <form hx-post="/admin/providers/save" hx-target="#providers-status" hx-swap="innerHTML">
+    <label>Provider</label>
+    <select name="provider" id="provider-select">
+      <option value="openai">OpenAI</option>
+      <option value="claude">Claude</option>
+      <option value="grok">Grok</option>
+      <option value="ollama">Ollama</option>
+    </select>
+
+    <label>API Key / Config</label>
+    <input name="config" placeholder="API key or endpoint URL" />
+
+    <div style="margin-top:10px;" class="row">
+      <button class="btn" type="submit">Save</button>
+      <button class="btn" type="button" hx-post="/admin/providers/test" hx-include="[name='provider']" hx-target="#providers-status" hx-swap="innerHTML">Tester</button>
+    </div>
+  </form>
+
+  <div id="providers-status" class="small muted" style="margin-top:16px;"></div>
+
+  {% if !providers.is_empty() %}
+  <div style="margin-top:24px;">
+    <h4>Configured Providers</h4>
+    {% for provider in providers %}
+    <div class="card list-item">
+      <div class="icon">🤖</div>
+      <div style="flex:1;">
+        <div style="font-weight:600;">{{ provider.name }}</div>
+        <div class="muted">{{ provider.config }}</div>
+      </div>
+      <div>{% if provider.enabled %}✅ Enabled{% else %}❌ Disabled{% endif %}</div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

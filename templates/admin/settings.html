@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Settings{% endblock %}
+
+{% block content %}
+<div class="card">
+  <!-- Admin tabs -->
+  <div class="admin-tabs">
+    <button data-tab="dashboard" onclick="switchAdminTab('dashboard')">📊 Dashboard</button>
+    <button data-tab="sources" onclick="switchAdminTab('sources')">📁 Sources</button>
+    <button data-tab="prompts" onclick="switchAdminTab('prompts')">✍️ Prompts</button>
+    <button data-tab="providers" onclick="switchAdminTab('providers')">🤖 LLM Providers</button>
+    <button data-tab="infrastructure" onclick="switchAdminTab('infrastructure')">⚙️ Infrastructure</button>
+    <button data-tab="settings" onclick="switchAdminTab('settings')">🔧 Settings</button>
+  </div>
+
+  <!-- Dashboard Section -->
+  <div class="admin-section" data-section="dashboard">
+    <h3>Dashboard</h3>
+    <p>Welcome to BrainStack - Your local RAG system</p>
+
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:20px;">
+      <div class="card" style="text-align:center;">
+        <div style="font-size:2em; color:var(--accent);">{{ sources_count }}</div>
+        <div class="muted">Sources</div>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:2em; color:var(--accent);">{{ prompts_count }}</div>
+        <div class="muted">Prompts</div>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:2em; color:var(--accent);">{{ providers_count }}</div>
+        <div class="muted">Providers</div>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;">
+      <h4>Quick Start</h4>
+      <ol>
+        <li>Configure an LLM provider (click "LLM Providers" tab above)</li>
+        <li>Add data sources (click "Sources" tab above)</li>
+        <li>Customize prompts (click "Prompts" tab above)</li>
+        <li>Start chatting via the Chat menu</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Sources Section -->
+  <div class="admin-section" data-section="sources">
+    <h3>Sources</h3>
+    <p>Configure your data sources here.</p>
+    <div style="margin-top: 20px;">
+      <a href="/admin/sources" class="btn">Manage Sources</a>
+    </div>
+  </div>
+
+  <!-- Prompts Section -->
+  <div class="admin-section" data-section="prompts">
+    <h3>Prompts</h3>
+    <p>Customize your prompt templates here.</p>
+    <div style="margin-top: 20px;">
+      <a href="/admin/prompts" class="btn">Manage Prompts</a>
+    </div>
+  </div>
+
+  <!-- LLM Providers Section -->
+  <div class="admin-section" data-section="providers">
+    <h3>LLM Providers</h3>
+    <p>Configure your AI model providers here.</p>
+    <div style="margin-top: 20px;">
+      <a href="/admin/providers" class="btn">Manage Providers</a>
+    </div>
+  </div>
+
+  <!-- Infrastructure Section -->
+  <div class="admin-section" data-section="infrastructure">
+    <h3>Infrastructure</h3>
+    <p>Check and manage your infrastructure services.</p>
+    <div style="margin-top: 20px;">
+      <a href="/admin/infrastructure" class="btn">View Infrastructure</a>
+    </div>
+  </div>
+
+  <!-- Settings Section -->
+  <div class="admin-section" data-section="settings">
+    <h3>General Settings</h3>
+    <p>Configure general application settings.</p>
+
+    <div style="margin-top: 24px;">
+      <h4>Bot Configuration</h4>
+      <form hx-post="/admin/settings/save" hx-target="#settings-status" hx-swap="innerHTML" style="max-width: 500px;">
+        <div style="margin-bottom: 16px;">
+          <label style="display: block; font-weight: 600; margin-bottom: 8px; color: var(--text);">
+            Bot Name
+          </label>
+          <input
+            type="text"
+            name="bot_name"
+            placeholder="Assistant"
+            value="{{ bot_name }}"
+            style="width: 100%;"
+          />
+          <div class="small muted" style="margin-top: 4px;">
+            The name displayed in chat messages (default: Assistant)
+          </div>
+        </div>
+
+        <button type="submit" class="btn">Save Settings</button>
+      </form>
+
+      <div id="settings-status" style="margin-top: 12px;"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

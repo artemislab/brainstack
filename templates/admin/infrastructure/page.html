@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Infrastructure{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h3>Infrastructure</h3>
+  <p>Manage your backend services and infrastructure.</p>
+
+  <div style="margin-top:16px;">
+    <button class="btn" hx-post="/admin/infrastructure/check" hx-target="#infra-status" hx-swap="innerHTML">Check Services</button>
+    <button class="btn" hx-post="/admin/infrastructure/provision" hx-target="#infra-status" hx-swap="innerHTML">Generate Docker Compose</button>
+  </div>
+
+  <div id="infra-status" style="margin-top:16px;"></div>
+
+  <div style="margin-top:24px;">
+    <h4>Services</h4>
+    <p class="muted">The application will automatically detect and use available services.</p>
+    <ul>
+      <li><strong>PostgreSQL / SQLite:</strong> Metadata storage</li>
+      <li><strong>Redis:</strong> Query caching (optional)</li>
+      <li><strong>Milvus / Qdrant:</strong> Vector storage</li>
+      <li><strong>Minio / S3:</strong> Object storage</li>
+      <li><strong>Ollama:</strong> Local LLM inference (optional)</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

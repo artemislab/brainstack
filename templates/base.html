@@ -1,0 +1,1431 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BrainStack — {% block title %}Admin{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fafbfc;
+      --panel:rgba(255, 255, 255, 0.65);
+      --panel-solid:rgba(252, 253, 255, 0.8);
+      --muted:#94a3b8;
+      --accent:#6366f1;
+      --accent-hover:#4f46e5;
+      --danger:#f87171;
+      --danger-hover:#ef4444;
+      --success:#10b981;
+      --border:rgba(226, 232, 240, 0.6);
+      --text:#1e293b;
+      --text-light:#64748b;
+      --radius:16px;
+      --radius-sm:12px;
+      --nav-width:240px;
+      --nav-collapsed:70px;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    }
+
+    /* Dark theme */
+    [data-theme="dark"] {
+      --bg:#0f172a;
+      --panel:rgba(30, 41, 59, 0.7);
+      --panel-solid:rgba(30, 41, 59, 0.9);
+      --muted:#64748b;
+      --accent:#818cf8;
+      --accent-hover:#6366f1;
+      --danger:#f87171;
+      --danger-hover:#ef4444;
+      --success:#34d399;
+      --border:rgba(51, 65, 85, 0.6);
+      --text:#f1f5f9;
+      --text-light:#94a3b8;
+    }
+
+    [data-theme="dark"] body {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    }
+
+    [data-theme="dark"] header {
+      background: rgba(30, 41, 59, 0.8);
+      border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+    }
+
+    [data-theme="dark"] .lang-btn,
+    [data-theme="dark"] .theme-toggle {
+      background: rgba(51, 65, 85, 0.5);
+      border-color: rgba(71, 85, 105, 0.6);
+    }
+
+    [data-theme="dark"] .lang-btn:hover,
+    [data-theme="dark"] .theme-toggle:hover {
+      background: rgba(99, 102, 241, 0.2);
+      border-color: var(--accent);
+    }
+
+    [data-theme="dark"] .lang-dropdown {
+      background: rgba(30, 41, 59, 0.95);
+      border-color: rgba(71, 85, 105, 0.6);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    [data-theme="dark"] .lang-option:hover {
+      background: rgba(99, 102, 241, 0.2);
+    }
+
+    [data-theme="dark"] .admin-tabs button {
+      background: rgba(51, 65, 85, 0.5);
+      border-color: rgba(71, 85, 105, 0.6);
+    }
+
+    [data-theme="dark"] .admin-tabs button:hover {
+      background: rgba(99, 102, 241, 0.2);
+    }
+
+    [data-theme="dark"] nav {
+      background: rgba(30, 41, 59, 0.7);
+      border-color: rgba(51, 65, 85, 0.6);
+    }
+
+    [data-theme="dark"] .card {
+      background: rgba(30, 41, 59, 0.7);
+      border-color: rgba(51, 65, 85, 0.6);
+    }
+
+    [data-theme="dark"] input,
+    [data-theme="dark"] textarea,
+    [data-theme="dark"] select {
+      background: rgba(15, 23, 42, 0.5);
+      border-color: rgba(71, 85, 105, 0.6);
+      color: var(--text);
+    }
+
+    [data-theme="dark"] input:focus,
+    [data-theme="dark"] textarea:focus,
+    [data-theme="dark"] select:focus {
+      border-color: var(--accent);
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    [data-theme="dark"] .chat-item {
+      border-color: rgba(51, 65, 85, 0.4);
+    }
+
+    [data-theme="dark"] .chat-item:hover {
+      background: rgba(99, 102, 241, 0.1);
+    }
+
+    [data-theme="dark"] .chat-item.selected {
+      background: rgba(99, 102, 241, 0.2);
+      border-color: var(--accent);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body{
+      background: linear-gradient(135deg, #fdfbfb 0%, #f0f4ff 100%);
+      margin:0;
+      color:var(--text);
+      min-height: 100vh;
+    }
+
+    header{
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      padding:20px 32px;
+      display:flex;
+      align-items:center;
+      gap:16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      border-bottom: 1px solid var(--border);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      justify-content: space-between;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand{
+      font-weight:700;
+      background: linear-gradient(135deg, var(--accent) 0%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-size:1.4em;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-link {
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .brand-link:hover .brand {
+      opacity: 0.8;
+      transform: scale(1.02);
+    }
+
+    /* Language selector */
+    .lang-selector {
+      position: relative;
+    }
+
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid var(--border);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      background: rgba(99, 102, 241, 0.08);
+      border-color: var(--accent);
+    }
+
+    .lang-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      background: var(--panel-solid);
+      backdrop-filter: blur(20px);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      min-width: 180px;
+      display: none;
+      overflow: hidden;
+      z-index: 1000;
+    }
+
+    .lang-dropdown.active {
+      display: block;
+      animation: fadeInDown 0.2s ease;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .lang-option {
+      padding: 12px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text);
+      transition: all 0.2s ease;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+    }
+
+    .lang-option:hover {
+      background: rgba(99, 102, 241, 0.08);
+    }
+
+    .lang-option.active {
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+    }
+
+    .lang-flag {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    /* Theme toggle */
+    .theme-toggle {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid var(--border);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: all 0.2s ease;
+      width: 40px;
+      height: 40px;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(99, 102, 241, 0.08);
+      border-color: var(--accent);
+      transform: rotate(15deg);
+    }
+
+    .container{
+      max-width:1280px;
+      margin:0 auto;
+      padding:0 24px;
+      margin-top: 105px;
+      display: flex;
+      gap: 28px;
+    }
+
+    /* Admin tabs (inside content) */
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .admin-tabs button {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid var(--border);
+      color: var(--text-light);
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .admin-tabs button:hover {
+      background: rgba(99, 102, 241, 0.08);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .admin-tabs button.active {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+      color: white;
+      border-color: var(--accent);
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.2);
+    }
+
+    .admin-section {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .admin-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Sidebar navigation */
+    nav{
+      background:var(--panel);
+      backdrop-filter: blur(20px);
+      border-radius:var(--radius);
+      padding:16px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--border);
+      position: fixed;
+      left: 24px;
+      top: 105px;
+      bottom: 24px;
+      width: var(--nav-width);
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+
+    nav.collapsed {
+      width: var(--nav-collapsed);
+    }
+
+    nav.collapsed .nav-text {
+      opacity: 0;
+      width: 0;
+    }
+
+    nav.collapsed .nav-section-title {
+      opacity: 0;
+    }
+
+    .nav-toggle {
+      position: absolute;
+      right: -12px;
+      top: 20px;
+      width: 24px;
+      height: 24px;
+      background: var(--panel-solid);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all 0.2s ease;
+      z-index: 10;
+    }
+
+    .nav-toggle:hover {
+      background: var(--accent);
+      color: white;
+      transform: scale(1.1);
+    }
+
+    .nav-section-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 16px 0 8px 16px;
+      letter-spacing: 0.05em;
+      transition: opacity 0.3s ease;
+    }
+
+    .nav-main {
+      flex: 1;
+    }
+
+    .nav-bottom {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    nav a{
+      text-decoration:none;
+      color:var(--text-light);
+      display:flex;
+      align-items: center;
+      gap: 12px;
+      padding:12px 16px;
+      border-radius:var(--radius-sm);
+      margin-bottom:6px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    nav a .nav-icon {
+      font-size: 20px;
+      min-width: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    nav a .nav-text {
+      transition: opacity 0.3s ease, width 0.3s ease;
+      overflow: hidden;
+    }
+
+    nav a:hover{
+      background: rgba(99, 102, 241, 0.08);
+      color: var(--accent);
+    }
+
+    nav a.active {
+      background: var(--accent);
+      color: white;
+    }
+
+    nav a:active {
+      transform: scale(0.98);
+    }
+
+    /* Chat header buttons */
+    .chat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 0 4px;
+    }
+
+    .chat-header-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      flex: 1;
+    }
+
+    .chat-action-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .new-chat-btn {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+      color: white;
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.2);
+    }
+
+    .new-chat-btn:hover {
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+      transform: scale(1.05);
+    }
+
+    .delete-mode-btn {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid var(--border);
+      color: var(--text-light);
+    }
+
+    .delete-mode-btn:hover {
+      background: rgba(248, 113, 113, 0.1);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .delete-mode-btn.active {
+      background: var(--danger);
+      color: white;
+      border-color: var(--danger);
+    }
+
+    /* Delete mode UI */
+    .delete-actions {
+      display: none;
+      padding: 12px;
+      background: rgba(248, 113, 113, 0.05);
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-direction: column;
+    }
+
+    .delete-actions.active {
+      display: flex;
+    }
+
+    .delete-action-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .select-all-btn, .delete-selected-btn, .cancel-delete-btn {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .select-all-btn {
+      background: rgba(99, 102, 241, 0.1);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .select-all-btn:hover {
+      background: var(--accent);
+      color: white;
+    }
+
+    .delete-selected-btn {
+      background: var(--danger);
+      color: white;
+    }
+
+    .delete-selected-btn:hover {
+      background: var(--danger-hover);
+      transform: scale(1.02);
+    }
+
+    .delete-selected-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .cancel-delete-btn {
+      background: rgba(0, 0, 0, 0.05);
+      color: var(--text-light);
+    }
+
+    .cancel-delete-btn:hover {
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    #chat-history {
+      max-height: 400px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+
+    #chat-history::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    #chat-history::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    #chat-history::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 4px;
+    }
+
+    .chat-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 4px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      color: var(--text-light);
+      text-decoration: none;
+    }
+
+    .chat-item:hover {
+      background: rgba(99, 102, 241, 0.08);
+      color: var(--accent);
+    }
+
+    .chat-item.selected {
+      background: rgba(248, 113, 113, 0.1);
+      border: 1px solid var(--danger);
+    }
+
+    .chat-checkbox {
+      display: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      border: 2px solid var(--border);
+      background: white;
+      cursor: pointer;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .delete-mode .chat-checkbox {
+      display: block;
+    }
+
+    .chat-checkbox.checked {
+      background: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .chat-checkbox.checked::after {
+      content: '✓';
+      position: absolute;
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .chat-item-text {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card{
+      background:var(--panel);
+      backdrop-filter: blur(20px);
+      border-radius:var(--radius);
+      padding:24px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--border);
+      margin-bottom:20px;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      background:var(--panel-solid);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+      transform: translateY(-2px);
+    }
+
+    .btn, a.btn{
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+      color:#fff !important;
+      padding:12px 20px;
+      border-radius:var(--radius-sm);
+      border:0;
+      cursor:pointer;
+      font-size:14px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.2);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover, a.btn:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn:active, a.btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-danger{
+      background: linear-gradient(135deg, var(--danger) 0%, var(--danger-hover) 100%);
+      box-shadow: 0 2px 8px rgba(248, 113, 113, 0.2);
+    }
+
+    .btn-danger:hover{
+      box-shadow: 0 4px 16px rgba(248, 113, 113, 0.3);
+    }
+
+    input, textarea, select{
+      width:100%;
+      padding:12px 16px;
+      margin-top:8px;
+      border:1.5px solid var(--border);
+      border-radius:var(--radius-sm);
+      background:rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      font-family:inherit;
+      font-size: 14px;
+      transition: all 0.2s ease;
+      color: var(--text);
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background:rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+
+    label{
+      display:block;
+      margin-top:16px;
+      font-weight:600;
+      font-size:14px;
+      color: var(--text);
+    }
+
+    .small{
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    .list-item{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      padding:12px;
+      border-radius:var(--radius-sm);
+      transition: all 0.2s ease;
+    }
+
+    .list-item:hover {
+      background: #f8fafc;
+    }
+
+    .icon{
+      width:44px;
+      height:44px;
+      border-radius:var(--radius-sm);
+      background: linear-gradient(135deg, #f0f4ff 0%, #e8ecff 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:20px;
+      flex-shrink: 0;
+    }
+
+    .icon img{
+      width:24px;
+      height:24px;
+      object-fit:contain;
+    }
+
+    .muted{
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .row{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+
+    footer{
+      margin:48px 0 24px 0;
+      text-align:center;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    h3, h4{
+      margin-top:0;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    h3 {
+      font-size: 1.5em;
+      letter-spacing: -0.02em;
+    }
+
+    h4 {
+      font-size: 1.2em;
+      letter-spacing: -0.01em;
+    }
+
+    code{
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      padding:4px 8px;
+      border-radius:8px;
+      font-family:monospace;
+      font-size:13px;
+      border: 1px solid var(--border);
+    }
+
+    /* Chat window */
+    .chat-window {
+      flex: 1;
+      overflow: auto;
+      padding: 12px;
+      background: #f9fafb;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    [data-theme="dark"] .chat-window {
+      background: rgba(15, 23, 42, 0.5);
+      border-color: rgba(71, 85, 105, 0.6);
+    }
+
+    [data-theme="dark"] code {
+      background: rgba(51, 65, 85, 0.5);
+      border-color: rgba(71, 85, 105, 0.6);
+    }
+
+    /* Chat messages */
+    .message-user {
+      margin-bottom: 12px;
+      background: #e0f2fe;
+      border-color: #bae6fd;
+    }
+
+    .message-assistant {
+      margin-bottom: 12px;
+    }
+
+    .message-header {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .message-header-user {
+      color: #0369a1;
+    }
+
+    .message-header-assistant {
+      color: #059669;
+    }
+
+    .message-sources {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .message-source-item {
+      color: #6366f1;
+    }
+
+    /* Dark mode chat messages */
+    [data-theme="dark"] .message-user {
+      background: rgba(30, 58, 138, 0.3);
+      border-color: rgba(59, 130, 246, 0.3);
+    }
+
+    [data-theme="dark"] .message-assistant {
+      background: rgba(51, 65, 85, 0.4);
+      border-color: rgba(71, 85, 105, 0.5);
+    }
+
+    [data-theme="dark"] .message-header-user {
+      color: #60a5fa;
+    }
+
+    [data-theme="dark"] .message-header-assistant {
+      color: #34d399;
+    }
+
+    [data-theme="dark"] .message-sources {
+      border-top-color: rgba(71, 85, 105, 0.6);
+    }
+
+    [data-theme="dark"] .message-source-item {
+      color: #a5b4fc;
+    }
+  </style>
+  <script src="https://unpkg.com/htmx.org@1.9.2"></script>
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <a href="/chat/new" class="brand-link">
+        <div class="brand">🧠 BrainStack</div>
+      </a>
+      <div class="small muted" data-i18n="tagline">Local RAG · Admin</div>
+    </div>
+
+    <div class="header-right">
+      <!-- Theme toggle -->
+      <button class="theme-toggle" onclick="toggleTheme()" id="theme-toggle" title="Toggle theme">
+        <span id="theme-icon">☀️</span>
+      </button>
+
+      <div class="lang-selector">
+        <button class="lang-btn" onclick="toggleLangDropdown()">
+          <span class="lang-flag" id="current-lang-flag">🇫🇷</span>
+          <span id="current-lang-name">Français</span>
+          <span>▼</span>
+        </button>
+        <div class="lang-dropdown" id="lang-dropdown">
+          <button class="lang-option" onclick="setLanguage('fr')">
+            <span class="lang-flag">🇫🇷</span>
+            <span>Français</span>
+          </button>
+          <button class="lang-option" onclick="setLanguage('en')">
+            <span class="lang-flag">🇬🇧</span>
+            <span>English</span>
+          </button>
+          <button class="lang-option" onclick="setLanguage('ar')">
+            <span class="lang-flag">🇸🇦</span>
+            <span>العربية</span>
+          </button>
+          <button class="lang-option" onclick="setLanguage('hi')">
+            <span class="lang-flag">🇮🇳</span>
+            <span>हिन्दी</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sidebar navigation -->
+  <nav id="sidebar">
+    <div class="nav-toggle" onclick="toggleNav()">◀</div>
+
+    <div class="nav-main">
+      <!-- Chat header with buttons -->
+      <div class="chat-header">
+        <button class="chat-action-btn new-chat-btn" onclick="window.location.href='/chat/new'" title="Nouveau chat">
+          ✏️
+        </button>
+        <div class="chat-header-title" data-i18n="chats">Chats</div>
+        <button class="chat-action-btn delete-mode-btn" onclick="toggleDeleteMode()" title="Supprimer des chats">
+          🗑️
+        </button>
+      </div>
+
+      <!-- Delete mode actions -->
+      <div class="delete-actions" id="delete-actions">
+        <div class="delete-action-row">
+          <button class="select-all-btn" onclick="toggleSelectAll()">
+            <span data-i18n="selectAll">Tout sélectionner</span>
+          </button>
+        </div>
+        <div class="delete-action-row">
+          <button class="delete-selected-btn" id="delete-selected-btn" onclick="deleteSelected()" disabled>
+            <span data-i18n="deleteSelected">Supprimer</span> (<span id="selected-count">0</span>)
+          </button>
+          <button class="cancel-delete-btn" onclick="toggleDeleteMode()">
+            <span data-i18n="cancel">Annuler</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Chat history -->
+      <div id="chat-history" class="">
+        <!-- Example chats - will be dynamically loaded later -->
+        <div class="chat-item" onclick="selectChat(this, 'chat-1')">
+          <div class="chat-checkbox" onclick="toggleChatSelection(event, this)"></div>
+          <div class="chat-item-text">Ma première conversation</div>
+        </div>
+        <div class="chat-item" onclick="selectChat(this, 'chat-2')">
+          <div class="chat-checkbox" onclick="toggleChatSelection(event, this)"></div>
+          <div class="chat-item-text">Questions sur l'IA</div>
+        </div>
+        <div class="chat-item" onclick="selectChat(this, 'chat-3')">
+          <div class="chat-checkbox" onclick="toggleChatSelection(event, this)"></div>
+          <div class="chat-item-text">Analyse de documents</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-bottom">
+      <a href="/admin">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-text" data-i18n="admin">Admin</span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="container" id="main-container">
+    <main id="main-content">
+      {% block content %}{% endblock %}
+      <footer>© BrainStack — local-first RAG</footer>
+    </main>
+  </div>
+
+  <script>
+    // Translations
+    const translations = {
+      fr: {
+        tagline: "RAG Local · Admin",
+        chats: "Chats",
+        newChat: "Nouveau Chat",
+        history: "Historique",
+        admin: "Admin",
+        dashboard: "Tableau de bord",
+        sources: "Sources",
+        prompts: "Prompts",
+        providers: "Fournisseurs LLM",
+        infrastructure: "Infrastructure",
+        selectAll: "Tout sélectionner",
+        deleteSelected: "Supprimer",
+        cancel: "Annuler"
+      },
+      en: {
+        tagline: "Local RAG · Admin",
+        chats: "Chats",
+        newChat: "New Chat",
+        history: "History",
+        admin: "Admin",
+        dashboard: "Dashboard",
+        sources: "Sources",
+        prompts: "Prompts",
+        providers: "LLM Providers",
+        infrastructure: "Infrastructure",
+        selectAll: "Select All",
+        deleteSelected: "Delete",
+        cancel: "Cancel"
+      },
+      ar: {
+        tagline: "RAG محلي · المشرف",
+        chats: "المحادثات",
+        newChat: "محادثة جديدة",
+        history: "السجل",
+        admin: "المشرف",
+        dashboard: "لوحة القيادة",
+        sources: "المصادر",
+        prompts: "التعليمات",
+        providers: "موفرو LLM",
+        infrastructure: "البنية التحتية",
+        selectAll: "تحديد الكل",
+        deleteSelected: "حذف",
+        cancel: "إلغاء"
+      },
+      hi: {
+        tagline: "स्थानीय RAG · व्यवस्थापक",
+        chats: "चैट",
+        newChat: "नई चैट",
+        history: "इतिहास",
+        admin: "व्यवस्थापक",
+        dashboard: "डैशबोर्ड",
+        sources: "स्रोत",
+        prompts: "प्रॉम्प्ट",
+        providers: "LLM प्रदाता",
+        infrastructure: "बुनियादी ढांचा",
+        selectAll: "सभी का चयन करें",
+        deleteSelected: "हटाएं",
+        cancel: "रद्द करें"
+      }
+    };
+
+    const languageInfo = {
+      fr: { flag: '🇫🇷', name: 'Français' },
+      en: { flag: '🇬🇧', name: 'English' },
+      ar: { flag: '🇸🇦', name: 'العربية' },
+      hi: { flag: '🇮🇳', name: 'हिन्दी' }
+    };
+
+    // Chat delete mode
+    let deleteModeActive = false;
+    let selectedChats = new Set();
+
+    function toggleDeleteMode() {
+      deleteModeActive = !deleteModeActive;
+      const deleteActions = document.getElementById('delete-actions');
+      const deleteBtn = document.querySelector('.delete-mode-btn');
+      const chatHistory = document.getElementById('chat-history');
+
+      if (deleteModeActive) {
+        deleteActions.classList.add('active');
+        deleteBtn.classList.add('active');
+        chatHistory.classList.add('delete-mode');
+      } else {
+        deleteActions.classList.remove('active');
+        deleteBtn.classList.remove('active');
+        chatHistory.classList.remove('delete-mode');
+        // Clear selections
+        selectedChats.clear();
+        document.querySelectorAll('.chat-checkbox.checked').forEach(cb => cb.classList.remove('checked'));
+        document.querySelectorAll('.chat-item.selected').forEach(item => item.classList.remove('selected'));
+        updateDeleteButton();
+      }
+    }
+
+    function toggleChatSelection(event, checkbox) {
+      if (!deleteModeActive) return;
+      event.stopPropagation();
+
+      const chatItem = checkbox.closest('.chat-item');
+      const chatId = chatItem.getAttribute('onclick').match(/'([^']+)'/)[1];
+
+      checkbox.classList.toggle('checked');
+      chatItem.classList.toggle('selected');
+
+      if (checkbox.classList.contains('checked')) {
+        selectedChats.add(chatId);
+      } else {
+        selectedChats.delete(chatId);
+      }
+
+      updateDeleteButton();
+    }
+
+    function selectChat(item, chatId) {
+      if (deleteModeActive) {
+        // In delete mode, clicking the item toggles selection
+        const checkbox = item.querySelector('.chat-checkbox');
+        toggleChatSelection(event, checkbox);
+      } else {
+        // Normal mode: navigate to chat
+        window.location.href = '/chat/' + chatId;
+      }
+    }
+
+    function toggleSelectAll() {
+      const allCheckboxes = document.querySelectorAll('.chat-checkbox');
+      const allChecked = selectedChats.size === allCheckboxes.length;
+
+      selectedChats.clear();
+
+      allCheckboxes.forEach(checkbox => {
+        const chatItem = checkbox.closest('.chat-item');
+        const chatId = chatItem.getAttribute('onclick').match(/'([^']+)'/)[1];
+
+        if (allChecked) {
+          checkbox.classList.remove('checked');
+          chatItem.classList.remove('selected');
+        } else {
+          checkbox.classList.add('checked');
+          chatItem.classList.add('selected');
+          selectedChats.add(chatId);
+        }
+      });
+
+      updateDeleteButton();
+    }
+
+    function updateDeleteButton() {
+      const deleteBtn = document.getElementById('delete-selected-btn');
+      const countSpan = document.getElementById('selected-count');
+
+      countSpan.textContent = selectedChats.size;
+
+      if (selectedChats.size > 0) {
+        deleteBtn.disabled = false;
+      } else {
+        deleteBtn.disabled = true;
+      }
+    }
+
+    function deleteSelected() {
+      if (selectedChats.size === 0) return;
+
+      const count = selectedChats.size;
+      const confirmMsg = count === 1
+        ? 'Supprimer ce chat ?'
+        : `Supprimer ${count} chats ?`;
+
+      if (confirm(confirmMsg)) {
+        // Delete selected chats
+        selectedChats.forEach(chatId => {
+          const chatItem = document.querySelector(`.chat-item[onclick*="${chatId}"]`);
+          if (chatItem) {
+            chatItem.remove();
+          }
+        });
+
+        selectedChats.clear();
+        updateDeleteButton();
+
+        // Exit delete mode if no more chats
+        if (document.querySelectorAll('.chat-item').length === 0) {
+          toggleDeleteMode();
+        }
+      }
+    }
+
+    // Theme toggle
+    function toggleTheme() {
+      const html = document.documentElement;
+      const currentTheme = html.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+      html.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+
+      // Update icon
+      const icon = document.getElementById('theme-icon');
+      icon.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+    }
+
+    // Initialize theme on page load
+    function initTheme() {
+      const savedTheme = localStorage.getItem('theme') || 'dark';
+      const html = document.documentElement;
+
+      html.setAttribute('data-theme', savedTheme);
+
+      // Update icon
+      const icon = document.getElementById('theme-icon');
+      if (icon) {
+        icon.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+      }
+    }
+
+    // Toggle language dropdown
+    function toggleLangDropdown() {
+      const dropdown = document.getElementById('lang-dropdown');
+      dropdown.classList.toggle('active');
+    }
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function(event) {
+      const langSelector = document.querySelector('.lang-selector');
+      const dropdown = document.getElementById('lang-dropdown');
+      if (langSelector && !langSelector.contains(event.target)) {
+        dropdown.classList.remove('active');
+      }
+    });
+
+    // Set language
+    function setLanguage(lang) {
+      localStorage.setItem('language', lang);
+
+      // Update UI
+      const info = languageInfo[lang];
+      document.getElementById('current-lang-flag').textContent = info.flag;
+      document.getElementById('current-lang-name').textContent = info.name;
+
+      // Update active state
+      document.querySelectorAll('.lang-option').forEach(opt => {
+        opt.classList.remove('active');
+      });
+      event.target.closest('.lang-option').classList.add('active');
+
+      // Apply translations
+      applyTranslations(lang);
+
+      // Close dropdown
+      document.getElementById('lang-dropdown').classList.remove('active');
+
+      // Set RTL for Arabic
+      if (lang === 'ar') {
+        document.documentElement.setAttribute('dir', 'rtl');
+      } else {
+        document.documentElement.setAttribute('dir', 'ltr');
+      }
+    }
+
+    // Apply translations to the page
+    function applyTranslations(lang) {
+      const trans = translations[lang];
+
+      // Update all elements with data-i18n attribute
+      document.querySelectorAll('[data-i18n]').forEach(elem => {
+        const key = elem.getAttribute('data-i18n');
+        if (trans[key]) {
+          elem.textContent = trans[key];
+        }
+      });
+    }
+
+    // Initialize language on page load
+    function initLanguage() {
+      const savedLang = localStorage.getItem('language') || 'fr';
+      const info = languageInfo[savedLang];
+
+      document.getElementById('current-lang-flag').textContent = info.flag;
+      document.getElementById('current-lang-name').textContent = info.name;
+
+      // Mark active language
+      const options = document.querySelectorAll('.lang-option');
+      options.forEach((opt, index) => {
+        const langs = ['fr', 'en', 'ar', 'hi'];
+        if (langs[index] === savedLang) {
+          opt.classList.add('active');
+        }
+      });
+
+      applyTranslations(savedLang);
+
+      // Set RTL for Arabic
+      if (savedLang === 'ar') {
+        document.documentElement.setAttribute('dir', 'rtl');
+      }
+    }
+
+    // Toggle navigation collapse
+    function toggleNav() {
+      const nav = document.getElementById('sidebar');
+      const toggle = document.querySelector('.nav-toggle');
+      nav.classList.toggle('collapsed');
+      toggle.textContent = nav.classList.contains('collapsed') ? '▶' : '◀';
+
+      // Save state
+      localStorage.setItem('navCollapsed', nav.classList.contains('collapsed'));
+      updateLayout();
+    }
+
+    // Switch admin tabs
+    function switchAdminTab(tabName) {
+      // Update tab buttons
+      const buttons = document.querySelectorAll('.admin-tabs button');
+      buttons.forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      // Update sections
+      const sections = document.querySelectorAll('.admin-section');
+      sections.forEach(section => {
+        if (section.dataset.section === tabName) {
+          section.classList.add('active');
+        } else {
+          section.classList.remove('active');
+        }
+      });
+
+      // Save active tab
+      localStorage.setItem('activeAdminTab', tabName);
+    }
+
+    // Initialize state on load
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initialize theme
+      initTheme();
+
+      // Initialize language
+      initLanguage();
+
+      const nav = document.getElementById('sidebar');
+      const container = document.getElementById('main-container');
+      const toggle = document.querySelector('.nav-toggle');
+
+      // Restore nav collapsed state
+      if (localStorage.getItem('navCollapsed') === 'true') {
+        nav.classList.add('collapsed');
+        toggle.textContent = '▶';
+      }
+
+      // Adjust container margin based on nav width
+      function updateLayout() {
+        const navWidth = nav.classList.contains('collapsed') ? 70 : 240;
+        container.style.marginLeft = (navWidth + 52) + 'px';
+      }
+
+      window.updateLayout = updateLayout;
+      updateLayout();
+      nav.addEventListener('transitionend', updateLayout);
+
+      // Restore active admin tab or default to dashboard
+      if (document.querySelector('.admin-tabs')) {
+        const activeTab = localStorage.getItem('activeAdminTab') || 'dashboard';
+        switchAdminTab(activeTab);
+      }
+
+      // Highlight active nav item
+      const path = window.location.pathname;
+      const navLinks = document.querySelectorAll('nav a');
+      navLinks.forEach(link => {
+        if (link.getAttribute('href') === path ||
+            (path.startsWith('/admin') && link.getAttribute('href') === '/admin')) {
+          link.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

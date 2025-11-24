@@ -1,0 +1,28 @@
+{% if source_type == "local_path" %}
+  <label>Path</label>
+  <input name="path" placeholder="/path/to/documents" required />
+
+  <label>File types (comma separated)</label>
+  <input name="file_types" placeholder="pdf,txt,md" />
+
+  <label style="display:flex; align-items:center; gap:8px; margin-top:12px;">
+    <input type="checkbox" name="recursive" style="width:auto;" checked />
+    Recursive
+  </label>
+
+{% else if source_type == "postgres" %}
+  <label>Connection String</label>
+  <input name="connection" placeholder="postgres://user:pass@host/db" required />
+
+{% else if source_type == "s3" %}
+  <label>Bucket Name</label>
+  <input name="bucket" placeholder="my-bucket" required />
+
+  <label>Endpoint (optional, for Minio)</label>
+  <input name="endpoint" placeholder="http://minio:9000" />
+
+{% else if source_type == "api" %}
+  <label>API Endpoint</label>
+  <input name="endpoint" placeholder="https://api.example.com" required />
+
+{% endif %}

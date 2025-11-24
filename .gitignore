@@ -1,0 +1,27 @@
+# Rust
+target/
+Cargo.lock
+
+# Data
+data/
+config/*.json
+!config/config.example.json
+!config/sources.example.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local

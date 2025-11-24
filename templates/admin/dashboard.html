@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h3>Dashboard</h3>
+  <p>Welcome to BrainStack - Your local RAG system</p>
+
+  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:20px;">
+    <div class="card" style="text-align:center;">
+      <div style="font-size:2em; color:var(--accent);">{{ sources_count }}</div>
+      <div class="muted">Sources</div>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div style="font-size:2em; color:var(--accent);">{{ prompts_count }}</div>
+      <div class="muted">Prompts</div>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div style="font-size:2em; color:var(--accent);">{{ providers_count }}</div>
+      <div class="muted">Providers</div>
+    </div>
+  </div>
+
+  <div style="margin-top:24px;">
+    <h4>Quick Start</h4>
+    <ol>
+      <li>Configure an LLM provider in <a href="/admin/providers">Providers</a></li>
+      <li>Add data sources in <a href="/admin/sources">Sources</a></li>
+      <li>Customize prompts in <a href="/admin/prompts">Prompts</a></li>
+      <li>Start chatting in <a href="/chat">Chat</a></li>
+    </ol>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+<div class="card">
+  <h4>Service Status</h4>
+  <div style="margin-top:12px;">
+    {% for service in services %}
+    <div class="list-item card" style="margin-bottom:8px;">
+      <div class="icon">{% if service.available %}✅{% else %}⚪{% endif %}</div>
+      <div style="flex:1;">
+        <div style="font-weight:600;">{{ service.name }}</div>
+        <div class="muted">{{ service.status }}</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>

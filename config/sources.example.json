@@ -1,0 +1,16 @@
+{
+  "sources": [
+    {
+      "id": "src_example",
+      "type": "local_path",
+      "label": "Example Documents",
+      "path": "/data/docs",
+      "icon": "https://cdn-icons-png.flaticon.com/512/716/716784.png",
+      "indexing": {
+        "recursive": true,
+        "file_types": ["pdf", "md", "txt", "jpg", "mp3"]
+      },
+      "enabled": true
+    }
+  ]
+}

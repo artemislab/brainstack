@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Chat{% endblock %}
+
+{% block content %}
+<div class="card" style="display:flex; flex-direction:column; height:70vh;">
+  <h3 style="margin:0 0 12px 0;">Chat with your data</h3>
+
+  <div id="chat-window" class="chat-window">
+    <div class="muted" style="text-align:center; padding:40px 20px;">
+      Ask a question to get started. The system will search your indexed sources and provide relevant answers.
+    </div>
+  </div>
+
+  <form hx-post="/chat/send" hx-target="#chat-window" hx-swap="beforeend" class="row" style="margin-top:12px;">
+    <input name="question" placeholder="Posez votre question..." required style="flex:1;" />
+
+    <select name="prompt_id" style="width:220px;">
+      <option value="">Default prompt</option>
+      {% for prompt in prompts %}
+      <option value="{{ prompt.id }}">{{ prompt.name }}</option>
+      {% endfor %}
+    </select>
+
+    <button class="btn" type="submit">Envoyer</button>
+  </form>
+</div>
+{% endblock %}

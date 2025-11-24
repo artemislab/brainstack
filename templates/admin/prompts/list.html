@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Prompts{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div style="display:flex; justify-content:space-between;align-items:center;">
+    <h3>Prompts</h3>
+    <button class="btn" hx-get="/admin/prompts/new" hx-target="#modal" hx-swap="innerHTML">Ajouter</button>
+  </div>
+
+  <div id="prompts-list" style="margin-top:12px;">
+    {% if prompts.is_empty() %}
+    <p class="muted">No prompts configured yet.</p>
+    {% else %}
+    {% for prompt in prompts %}
+    <div class="card" style="margin-bottom:12px;">
+      <div style="font-weight:600; margin-bottom:4px;">{{ prompt.name }}</div>
+      <div class="muted" style="margin-bottom:8px;">Scope: {{ prompt.scope }}</div>
+      <div class="small" style="background:#f9fafb; padding:8px; border-radius:4px; font-family:monospace; white-space:pre-wrap;">{{ prompt.content }}</div>
+    </div>
+    {% endfor %}
+    {% endif %}
+  </div>
+</div>
+
+<div id="modal"></div>
+{% endblock %}
